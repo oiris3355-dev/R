@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>다시 가족을 위해 죽어주지 않겠다</title>
+<style>
+:root{
+  --bg:#12100E;
+  --bg2:#1A1714;
+  --gold:#C9A24B;
+  --gold-dim:#8A7034;
+  --crimson:#8B1E2D;
+  --silver:#D8DDE3;
+  --pink:#E8A0B4;
+  --text:#D6CFC2;
+  --text-dim:#8F887B;
+  --line:rgba(201,162,75,.25);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  line-height:1.75;
+  letter-spacing:-.01em;
+}
+.serif{font-family:'Nanum Myeongjo','Noto Serif KR',serif}
+
+/* ---------- HERO ---------- */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;position:relative;overflow:hidden;
+  padding:24px;
+  background:#D5D0C8;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 70% 42% at 50% 104%, rgba(139,30,45,.16), transparent 70%),
+    linear-gradient(180deg, transparent 80%, rgba(18,16,14,.92) 100%);
+  pointer-events:none;
+}
+.hero-logo{
+  display:block;max-width:min(720px, 90vw);width:100%;height:auto;
+  position:relative;
+}
+.hero-logo.portrait{display:none;max-height:80vh;width:auto;max-width:90vw}
+@media(max-width:720px){
+  .hero-logo.landscape{display:none}
+  .hero-logo.portrait{display:block}
+}
+.hero-sub{
+  margin-top:24px;color:#4A443B;font-size:15px;max-width:520px;position:relative;
+}
+.hero-snake{
+  margin-top:32px;color:#7A1E28;font-size:13px;font-style:italic;position:relative;
+}
+.scroll-hint{
+  position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
+  color:#6B6155;font-size:11px;letter-spacing:.3em;
+  animation:float 2.4s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+
+/* ---------- LAYOUT ---------- */
+section{max-width:880px;margin:0 auto;padding:96px 24px}
+.sec-label{
+  color:var(--gold);font-size:12px;letter-spacing:.4em;text-indent:.4em;
+  margin-bottom:12px;
+}
+h2{
+  font-size:clamp(24px,4vw,34px);color:#F0E8D8;font-weight:800;margin-bottom:36px;
+}
+.divider{
+  width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);
+  max-width:880px;margin:0 auto;
+}
+p.lead{font-size:17px;color:var(--text)}
+p.dim{color:var(--text-dim);font-size:14px}
+.snake-note{
+  margin-top:28px;padding:14px 18px;
+  border-left:2px solid var(--gold-dim);
+  color:var(--gold-dim);font-size:13px;font-style:italic;
+  background:rgba(201,162,75,.04);
+}
+.snake-note::before{content:'🐍 '}
+
+/* ---------- PROLOGUE ---------- */
+.prologue-block{
+  background:var(--bg2);border:1px solid var(--line);border-radius:4px;
+  padding:36px 32px;margin-top:8px;
+}
+.prologue-block p{margin-bottom:18px}
+.prologue-block p:last-child{margin-bottom:0}
+.prologue-block .fin{
+  color:var(--crimson);font-weight:700;letter-spacing:.2em;
+}
+
+/* ---------- FACTIONS ---------- */
+.factions{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+.faction{
+  border:1px solid var(--line);border-radius:4px;padding:28px 22px;
+  background:var(--bg2);position:relative;
+}
+.faction h3{font-size:18px;margin-bottom:4px}
+.faction .sub{font-size:12px;letter-spacing:.2em;margin-bottom:16px;display:block}
+.faction p{font-size:13.5px;color:var(--text-dim)}
+.faction.imperial h3{color:var(--gold)}
+.faction.imperial .sub{color:var(--gold-dim)}
+.faction.imperial{border-top:2px solid var(--gold)}
+.faction.temple h3{color:var(--silver)}
+.faction.temple .sub{color:#9BA3AC}
+.faction.temple{border-top:2px solid var(--silver)}
+.faction.tower h3{color:#B58FD6}
+.faction.tower .sub{color:#7E639A}
+.faction.tower{border-top:2px solid #B58FD6}
+.house-note{
+  margin-top:24px;border:1px dashed rgba(232,160,180,.35);border-radius:4px;
+  padding:24px;background:rgba(232,160,180,.03);
+}
+.house-note h3{color:var(--pink);font-size:17px;margin-bottom:8px}
+.house-note p{font-size:14px;color:var(--text-dim)}
+
+/* ---------- CHARACTERS ---------- */
+.char-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.char-card{
+  background:var(--bg2);border:1px solid var(--line);border-radius:4px;overflow:hidden;
+  transition:border-color .25s, transform .25s;
+}
+.char-card:hover{border-color:var(--gold);transform:translateY(-3px)}
+.char-img{
+  width:100%;aspect-ratio:3/4;background:#0C0B09;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text-dim);font-size:12px;letter-spacing:.2em;
+  object-fit:cover;
+}
+img.char-img{object-fit:cover}
+.char-body{padding:20px 18px}
+.char-body .role{font-size:11px;letter-spacing:.25em;color:var(--gold);display:block;margin-bottom:6px}
+.char-body h3{font-size:19px;color:#F0E8D8;margin-bottom:8px}
+.char-spec{
+  font-size:11px;color:var(--gold-dim);letter-spacing:.05em;
+  margin-bottom:10px;font-family:ui-monospace,monospace;
+}
+.char-body p{font-size:13px;color:var(--text-dim)}
+.char-section-gap{height:48px}
+.npc .char-body .role{color:var(--pink)}
+.npc .char-card:hover{border-color:var(--pink)}
+
+/* ---------- SYSTEM ---------- */
+.sys-window{
+  background:#0C0B09;border:1px solid var(--line);border-radius:6px;
+  padding:24px 22px;font-family:'D2Coding',ui-monospace,monospace;
+  font-size:13.5px;line-height:2;color:var(--text);
+  margin:8px 0 28px;
+}
+.sys-window .c{color:var(--text-dim)}
+.marker-table{width:100%;border-collapse:collapse;margin-bottom:28px}
+.marker-table td{
+  border-top:1px solid var(--line);padding:13px 10px;font-size:14px;vertical-align:top;
+}
+.marker-table td:first-child{width:80px;font-size:18px;text-align:center}
+.marker-table td:nth-child(2){width:90px;color:#F0E8D8;font-weight:700}
+.marker-table td:last-child{color:var(--text-dim)}
+.cmd{
+  display:inline-block;background:rgba(201,162,75,.12);border:1px solid var(--line);
+  border-radius:3px;padding:1px 8px;font-family:ui-monospace,monospace;font-size:13px;
+  color:var(--gold);
+}
+
+/* ---------- GUIDE ---------- */
+.guide-list{list-style:none;margin-top:8px}
+.guide-list li{
+  padding:18px 0;border-top:1px solid var(--line);font-size:15px;
+}
+.guide-list li:last-child{border-bottom:1px solid var(--line)}
+.guide-list b{color:#F0E8D8}
+.guide-list span{display:block;font-size:13px;color:var(--text-dim);margin-top:4px}
+
+/* ---------- FOOTER ---------- */
+footer{
+  text-align:center;padding:80px 24px 64px;color:var(--text-dim);font-size:12px;
+}
+footer .snake{color:var(--gold-dim);font-style:italic;margin-bottom:24px;font-size:13px}
+footer a{color:var(--gold);text-decoration:none}
+
+/* ---------- BGM PLAYER ---------- */
+.bgm{
+  position:fixed;right:20px;bottom:20px;z-index:100;
+  display:flex;align-items:center;gap:0;
+  background:rgba(18,16,14,.9);border:1px solid var(--line);
+  border-radius:100px;padding:0;
+  backdrop-filter:blur(8px);
+  transition:gap .3s, padding .3s;
+  overflow:hidden;
+}
+.bgm.playing{gap:10px;padding-right:16px}
+.bgm-btn{
+  width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;
+  background:transparent;color:var(--gold);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.bgm-btn svg{width:18px;height:18px}
+.bgm-label{
+  color:var(--text-dim);font-size:11px;letter-spacing:.15em;white-space:nowrap;
+  max-width:0;opacity:0;transition:max-width .3s, opacity .3s;
+}
+.bgm.playing .bgm-label{max-width:120px;opacity:1}
+.bgm-eq{display:flex;gap:2px;align-items:flex-end;height:14px}
+.bgm-eq span{
+  width:2px;background:var(--gold);height:4px;border-radius:1px;
+  animation:eq .8s ease-in-out infinite;
+}
+.bgm-eq span:nth-child(2){animation-delay:.2s}
+.bgm-eq span:nth-child(3){animation-delay:.4s}
+.bgm-eq span:nth-child(4){animation-delay:.15s}
+@keyframes eq{0%,100%{height:4px}50%{height:14px}}
+@media(prefers-reduced-motion:reduce){.bgm-eq span{animation:none;height:8px}}
+
+@media(max-width:720px){
+  .factions{grid-template-columns:1fr}
+  section{padding:64px 18px}
+  .char-grid{grid-template-columns:1fr;gap:16px}
+  .char-body{padding:18px 16px}
+  .char-body h3{font-size:18px}
+  .char-body p{font-size:13px}
+  .sys-window{font-size:11.5px;padding:18px 14px;overflow-x:auto;white-space:nowrap}
+  .marker-table td{padding:11px 6px;font-size:13px}
+  .marker-table td:first-child{width:44px;font-size:16px}
+  .marker-table td:nth-child(2){width:64px}
+  .prologue-block{padding:26px 20px}
+  .hero-sub{font-size:14px}
+  .guide-list li{font-size:14px}
+}
+@media(max-width:400px){
+  .char-img{aspect-ratio:1/1}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<div class="hero">
+  <img class="hero-logo landscape" src="https://raw.githubusercontent.com/oiris3355-dev/rop/main/titl-Photoroom.png" alt="다시 가족을 위해 죽어주지 않겠다">
+  <img class="hero-logo portrait" src="https://raw.githubusercontent.com/oiris3355-dev/rop/refs/heads/main/tit-Photoroom.png" alt="다시 가족을 위해 죽어주지 않겠다">
+  <p class="hero-sub">
+    화형대의 불꽃이 꺼지던 순간, 당신은 눈을 떴다.<br>
+    모든 것이 시작된 그 밤, 황궁 연회의 샹들리에 아래에서.
+  </p>
+  <p class="hero-snake">“어서 와, 멍청이. 이번엔 며칠이나 버티나 보자.”</p>
+  <div class="scroll-hint">SCROLL</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ============ PROLOGUE ============ -->
+<section id="prologue">
+  <div class="sec-label">PROLOGUE</div>
+  <h2 class="serif">첫 번째 삶</h2>
+  <div class="prologue-block">
+    <p>당신은 개국공신 모르간트 후작가에 입양된 아이였다. 밖에서 이 가족은 당신을 아꼈고, 안에서는 경멸했다. 차별과 모욕이 일상이었으나, 당신은 견뎠다. 가족이었으니까.</p>
+    <p>황궁 연회 사흘 전, 모르간트 저택에서 흑마법의 흔적이 발견되었다. 그리고 여동생 오데트의 데뷔 무대가 될 그 연회에서, 신전 기사단이 황제 앞에 가문의 신성모독을 고했다.</p>
+    <p>가족들은 망설이지 않았다. 모든 것은 입양아의 독단이 되었다. 당신은 이단으로 낙인찍혀, 화형당했다.</p>
+    <p class="fin">그리고 눈을 떴다. 다시, 그 연회장에서.</p>
+  </div>
+  <div class="snake-note">불에 타 죽어봤으면 알잖아. 이 집구석에 정 줄 필요 없다는 거.</div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============ WORLD ============ -->
+<section id="world">
+  <div class="sec-label">WORLD</div>
+  <h2 class="serif">솔레안 제국, 세 개의 권력</h2>
+  <p class="lead" style="margin-bottom:32px">신성과 마법, 오러, 그리고 갓 태어난 마공학이 공존하는 제국. 마기(魔氣)는 금기이며, 그것이 검출된 가문에게 남는 것은 심판뿐이다.</p>
+  <div class="factions">
+    <div class="faction imperial">
+      <h3 class="serif">황실</h3>
+      <span class="sub">SOLEAN · 金紅</span>
+      <p>제국의 주인. 태양을 문장으로 삼는 솔레안 황가. 비대해진 신전의 권위를 견제할 기회를 노리고 있다.</p>
+    </div>
+    <div class="faction temple">
+      <h3 class="serif">신전</h3>
+      <span class="sub">TEMPLE · 白銀</span>
+      <p>유일신의 이름으로 마기를 단죄하는 곳. 조사·심문·재판의 권한을 독점하며, 황권조차 함부로 건드리지 못한다.</p>
+    </div>
+    <div class="faction tower">
+      <h3 class="serif">마탑</h3>
+      <span class="sub">MAGE TOWER · 紫</span>
+      <p>세속과 거리를 둔 마법의 총본산. 정치에 개입하지 않는 것이 원칙이나, 이번 사건만은 다르다.</p>
+    </div>
+  </div>
+  <div class="house-note">
+    <h3 class="serif">모르간트 후작가</h3>
+    <p>개국공신의 가문. 분홍빛 눈동자는 그 혈통의 표식이다, 입양아인 당신만이, 그 눈을 갖지 못했다. 지금 이 가문은 신성모독의 혐의 앞에서 내밀 제물을 찾고 있다.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============ CHARACTERS ============ -->
+<section id="characters">
+  <div class="sec-label">CHARACTERS</div>
+  <h2 class="serif">다섯 남자</h2>
+  <div class="char-grid">
+    <div class="char-card">
+      <img class="char-img" src="https://raw.githubusercontent.com/oiris3355-dev/rop/refs/heads/main/mi.png" alt="미카엘">
+      <div class="char-body">
+        <span class="role">신전 기사단장</span>
+        <h3 class="serif">미카엘 오르디스</h3>
+        <div class="char-spec">32세 · 188cm · 92kg</div>
+        <p>신의 이름으로 심판하는 자. 그의 정의는 진심이며, 그래서 가장 위험하다. 연회장에 들이닥쳐 가문을 추궁한 장본인.</p>
+      </div>
+    </div>
+    <div class="char-card">
+      <img class="char-img" src="https://raw.githubusercontent.com/oiris3355-dev/rop/refs/heads/main/yul.png" alt="율리안">
+      <div class="char-body">
+        <span class="role">황자</span>
+        <h3 class="serif">율리안 폰 솔레안</h3>
+        <div class="char-spec">27세 · 183cm · 84kg</div>
+        <p>모든 것에 값을 매기는 저울의 남자. 다정한 미소 뒤에는 계산만이 존재한다. 이 소란조차 그에게는, 기회다.</p>
+      </div>
+    </div>
+    <div class="char-card">
+      <img class="char-img" src="https://raw.githubusercontent.com/oiris3355-dev/rop/refs/heads/main/be.png" alt="베일">
+      <div class="char-body">
+        <span class="role">그라우엔 공작</span>
+        <h3 class="serif">베일 그라우엔</h3>
+        <div class="char-spec">29세 · 186cm · 90kg</div>
+        <p>제국 최강의 검, 그리고 가장 지루해하는 남자. 오데트의 약혼 예정자. 연기하는 인간들을 경멸한다.</p>
+      </div>
+    </div>
+    <div class="char-card">
+      <img class="char-img" src="https://raw.githubusercontent.com/oiris3355-dev/rop/refs/heads/main/IAN3.png" alt="이안">
+      <div class="char-body">
+        <span class="role">천재 마공학자</span>
+        <h3 class="serif">이안</h3>
+        <div class="char-spec">22세 · 180cm · 82kg</div>
+        <p>당신이 발견한 빈민가의 천재. 재능을 알아봐준 단 한 사람을 위해, 그의 모든 기술이 움직인다. 이 가문에서 유일하게, 당신의 편.</p>
+      </div>
+    </div>
+    <div class="char-card">
+      <img class="char-img" src="https://raw.githubusercontent.com/oiris3355-dev/rop/refs/heads/main/or.png" alt="오르페온">
+      <div class="char-body">
+        <span class="role">마탑주</span>
+        <h3 class="serif">오르페온</h3>
+        <div class="char-spec">31세 · 184cm · 76kg</div>
+        <p>제국 마법의 정점. 황실의 의뢰로 마기 조사를 위해 파견되었다. 뻔한 것에는 눈길도 주지 않는 남자.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="char-section-gap"></div>
+  <div class="sec-label" style="color:var(--pink)">MORGANT</div>
+  <h2 class="serif">그리고, 가족이라는 이름의 타인들</h2>
+  <div class="char-grid npc">
+    <div class="char-card">
+      <img class="char-img" src="https://raw.githubusercontent.com/oiris3355-dev/rop/refs/heads/main/al.png" alt="알베르트 모르간트">
+      <div class="char-body">
+        <span class="role">후작 · 가주</span>
+        <h3 class="serif">알베르트 모르간트</h3>
+        <div class="char-spec">52세 · 179cm · 72kg</div>
+        <p>"은혜를 베푼 관대한 가주"라는 자기 서사에 취한 남자. 위기 앞에서 그의 저울은 언제나 가문 쪽으로 기운다.</p>
+      </div>
+    </div>
+    <div class="char-card">
+      <img class="char-img" src="https://raw.githubusercontent.com/oiris3355-dev/rop/refs/heads/main/hel.png" alt="헬레나 모르간트">
+      <div class="char-body">
+        <span class="role">후작부인</span>
+        <h3 class="serif">헬레나 모르간트</h3>
+        <div class="char-spec">47세 · 167cm · 50kg</div>
+        <p>우아함으로 벼린 칼. 모욕은 반드시 예법의 형식으로. 사교계에서 당신을 깎아내리는 손은 언제나 '걱정하는 어머니'의 얼굴을 하고 있다.</p>
+      </div>
+    </div>
+    <div class="char-card">
+      <img class="char-img" src="https://raw.githubusercontent.com/oiris3355-dev/rop/refs/heads/main/od.png" alt="오데트 모르간트">
+      <div class="char-body">
+        <span class="role">후작가 영애</span>
+        <h3 class="serif">오데트 모르간트</h3>
+        <div class="char-spec">20세 · 158cm · 45kg</div>
+        <p>사교계의 천사. 사고는 자신이 치고, 눈물은 당신에게 흘리게 하는 연기자. 오늘은 그녀의 데뷔 무대였다, 였다.</p>
+      </div>
+    </div>
+    <div class="char-card">
+      <img class="char-img" src="https://raw.githubusercontent.com/oiris3355-dev/rop/refs/heads/main/da.png" alt="다미안 모르간트">
+      <div class="char-body">
+        <span class="role">후작가 후계자</span>
+        <h3 class="serif">다미안 모르간트</h3>
+        <div class="char-spec">28세 · 182cm · 80kg</div>
+        <p>당신을 발판 삼아 우월감을 확인하는 남자. 여동생의 연기를 알면서도 방관한다. 이유는 하나, "재밌으니까."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============ SYSTEM ============ -->
+<section id="system">
+  <div class="sec-label">SYSTEM</div>
+  <h2 class="serif">시스템창 읽는 법</h2>
+  <p class="dim" style="margin-bottom:20px">매 응답 하단에 출력됩니다. 당신에게만 보이며, 그리고 당신에게만 들리는 목소리가 있습니다.</p>
+  <div class="sys-window">
+    📅｜3월 14일 금요일｜21:40｜🌸｜🟡｜-<br>
+    📍｜황궁, 대연회장<br>
+    📋｜다가오는 일정<br>
+    🧨｜평판/의심 수준<br>
+    📌｜목표<br>
+    🐍｜<span class="c">"울 거야? 지금? 한 번 죽어본 주제에."</span>
+  </div>
+
+  <table class="marker-table">
+    <tr><td>🟢</td><td>일상</td><td>사교와 관계의 시간. 숨 쉬고, 판을 짜라.</td></tr>
+    <tr><td>🟡</td><td>의심</td><td>시선이 당신을 향하기 시작했다. 언행에 주의할 것.</td></tr>
+    <tr><td>🔴</td><td>위기</td><td>실제 위협. 아무도 당신을 구해주지 않는다, 스스로 벗어나야 한다.</td></tr>
+    <tr><td>⚫</td><td>사망</td><td>이야기가 끝난다. 당신은 정말로 죽을 수 있다.</td></tr>
+    <tr><td>🐍</td><td>그 목소리</td><td>회귀한 순간부터 들리는 정체불명의 목소리. 조롱하고, 부추긴다. 믿을지는 당신의 몫.</td></tr>
+  </table>
+
+  <p class="dim" style="margin-top:16px"><span class="cmd">!침묵</span>, 뱀의 목소리를 끌 수 있습니다. 다시 입력하면 돌아옵니다. (사라지는 것은 아닙니다.)</p>
+  <div class="snake-note">끄고 싶으면 꺼. 어차피 네가 아쉬울걸.</div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============ GUIDE ============ -->
+<section id="guide">
+  <div class="sec-label">HOW TO PLAY</div>
+  <h2 class="serif">이번 생은, 당신이 정한다</h2>
+  <ul class="guide-list">
+    <li><b>정해진 길은 없습니다.</b><span>결백을 증명하든, 낙인을 뒤집어쓰고 폭주하든, 가문을 태우든, 지켜보든, 전부 유효한 플레이입니다.</span></li>
+    <li><b>과거는 당신이 채웁니다.</b><span>입양의 이유, 1회차의 기억, 그와의 과거, 당신이 서술하는 순간 이 세계의 사실이 됩니다.</span></li>
+    <li><b>진범은 정해져 있지 않습니다.</b><span>흑마법을 행한 자가 누구인지는, 당신의 추적이 결정합니다.</span></li>
+    <li><b>죽음은 진짜입니다.</b><span>⚫이 뜨는 순간 그 이야기는 끝납니다. 신중하게, 혹은 대담하게.</span></li>
+    <li><b>다섯 남자는 기다려주지 않습니다.</b><span>호감은 주어지는 것이 아니라 벌어내는 것. 그들의 시선을 붙드는 것은 당신의 수(手)입니다.</span></li>
+  </ul>
+</section>
+
+<div class="divider"></div>
+
+<footer>
+  <p class="snake">"자, 멍청이. 이번엔 어디서부터 태울까?"</p>
+  <p><a href="https://crack.wrtn.ai/detail/6a4f6184fb02959477b4a812" target="_blank">▶ 크랙에서 플레이하기</a></p>
+  <p style="margin-top:12px">다시 가족을 위해 죽어주지 않겠다 · 2026</p>
+</footer>
+
+<!-- ============ BGM PLAYER ============ -->
+<div class="bgm" id="bgm">
+  <button class="bgm-btn" id="bgmBtn" aria-label="테마곡 재생/정지">
+    <svg id="bgmIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+  </button>
+  <div class="bgm-eq" id="bgmEq" style="display:none"><span></span><span></span><span></span><span></span></div>
+  <span class="bgm-label">Before the Ash</span>
+</div>
+<audio id="bgmAudio" src="https://raw.githubusercontent.com/oiris3355-dev/rop/main/Be.mp3" loop preload="none"></audio>
+
+<script>
+(function(){
+  var audio=document.getElementById('bgmAudio');
+  var wrap=document.getElementById('bgm');
+  var btn=document.getElementById('bgmBtn');
+  var icon=document.getElementById('bgmIcon');
+  var eq=document.getElementById('bgmEq');
+  var playSVG='<path d="M8 5v14l11-7z"/>';
+  var pauseSVG='<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>';
+  audio.volume=0.55;
+  btn.addEventListener('click',function(){
+    if(audio.paused){
+      audio.play().then(function(){
+        wrap.classList.add('playing');icon.innerHTML=pauseSVG;
+        eq.style.display='flex';btn.style.display='none';
+      }).catch(function(){});
+    }else{
+      audio.pause();
+      wrap.classList.remove('playing');icon.innerHTML=playSVG;
+      eq.style.display='none';btn.style.display='flex';
+    }
+  });
+  // 이퀄라이저 클릭 시에도 정지
+  eq.addEventListener('click',function(){
+    audio.pause();wrap.classList.remove('playing');icon.innerHTML=playSVG;
+    eq.style.display='none';btn.style.display='flex';
+  });
+})();
+</script>
+
+</body>
+</html>
